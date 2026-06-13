@@ -3,6 +3,7 @@ import cors from 'cors'
 import express from 'express'
 import { v4 as uuidv4 } from 'uuid'
 
+import { app } from '../../server/server-env'
 import { LONG_POLL_TIMEOUT_MS } from './config/timeouts'
 import { authMiddleware } from './middleware/auth'
 import { errorHandler } from './middleware/error'
@@ -25,7 +26,6 @@ const extendMessagesTimeout: express.RequestHandler = (req, res, next) => {
   next()
 }
 
-const app = express()
 app.use(
   express.json({
     limit: '50mb'

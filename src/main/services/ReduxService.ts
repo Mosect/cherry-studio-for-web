@@ -14,6 +14,7 @@
  * - v2 Refactor PR   : https://github.com/CherryHQ/cherry-studio/pull/10162
  * --------------------------------------------------------------------------
  */
+/*
 import { loggerService } from '@logger'
 import { IpcChannel } from '@shared/IpcChannel'
 import { ipcMain } from 'electron'
@@ -126,6 +127,7 @@ export class ReduxService {
 }
 
 export const reduxService = new ReduxService()
+*/
 
 /**
  * @example
@@ -151,3 +153,5 @@ export const reduxService = new ReduxService()
  *   }
  * }
  */
+
+export * from './WebReduxService'

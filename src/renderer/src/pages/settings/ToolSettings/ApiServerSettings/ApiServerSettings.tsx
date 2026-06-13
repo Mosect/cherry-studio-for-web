@@ -65,9 +65,10 @@ const ApiServerSettings: FC = () => {
 
   const openApiDocs = () => {
     if (apiServerRunning) {
-      const host = apiServerConfig.host || API_SERVER_DEFAULTS.HOST
+      /* const host = apiServerConfig.host || API_SERVER_DEFAULTS.HOST
       const port = apiServerConfig.port || API_SERVER_DEFAULTS.PORT
-      window.open(`http://${host}:${port}/api-docs`, '_blank')
+      window.open(`http://${host}:${port}/api-docs`, '_blank') */
+      window.open(`/api-docs`, '_blank')
     }
   }
 

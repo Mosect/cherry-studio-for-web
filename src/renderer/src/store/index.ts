@@ -21,6 +21,7 @@ import { useDispatch, useSelector, useStore } from 'react-redux'
 import { FLUSH, PAUSE, PERSIST, persistReducer, persistStore, PURGE, REGISTER, REHYDRATE } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 
+import { createPersistAwareRootReducer, persistWatcher } from '../../../web/redux-helper'
 import storeSyncService from '../services/StoreSyncService'
 import assistants from './assistants'
 import backup from './backup'
@@ -90,7 +91,7 @@ const persistedReducer = persistReducer(
     blacklist: ['runtime', 'messages', 'messageBlocks', 'tabs', 'toolPermissions'],
     migrate
   },
-  rootReducer
+  createPersistAwareRootReducer(rootReducer)
 )
 
 /**
@@ -116,7 +117,7 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER]
       }
-    }).concat(storeSyncService.createMiddleware())
+    }).concat(storeSyncService.createMiddleware(), persistWatcher.middleware)
   },
   devTools: true
 })

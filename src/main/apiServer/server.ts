@@ -1,3 +1,4 @@
+/*
 import { createServer } from 'node:http'
 
 import { loggerService } from '@logger'
@@ -94,3 +95,6 @@ export class ApiServer {
 }
 
 export const apiServer = new ApiServer()
+*/
+
+export * from './web-server'

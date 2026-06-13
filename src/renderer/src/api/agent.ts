@@ -71,12 +71,12 @@ export class AgentApiClient {
   private axios: Axios
   private apiVersion: ApiVersion = 'v1'
   constructor(config: AxiosRequestConfig, apiVersion?: ApiVersion) {
-    if (!config.baseURL || !config.headers?.Authorization) {
+    /* if (!config.baseURL || !config.headers?.Authorization) {
       throw new Error('Please pass in baseUrl and Authroization header.')
     }
     if (config.baseURL.endsWith('/')) {
       throw new Error('baseURL should not end with /')
-    }
+    } */
     this.axios = axios.create(config)
     if (apiVersion) {
       this.apiVersion = apiVersion

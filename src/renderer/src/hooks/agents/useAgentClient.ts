@@ -1,3 +1,4 @@
+/*
 import { AgentApiClient } from '@renderer/api/agent'
 import { useMemo } from 'react'
 
@@ -17,3 +18,6 @@ export const useAgentClient = () => {
     [host, port, apiKey]
   )
 }
+*/
+
+export { useAgentClient } from './web-useAgentClient'

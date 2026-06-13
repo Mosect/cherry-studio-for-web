@@ -145,10 +145,12 @@ const findExistingAgentSessionContext = (
 }
 
 const buildAgentBaseURL = (apiServer: ApiServerConfig) => {
-  const hasProtocol = apiServer.host.startsWith('http://') || apiServer.host.startsWith('https://')
+  logger.info(`apiServer:${apiServer.host}:${apiServer.port}, IGNORED`)
+  /* const hasProtocol = apiServer.host.startsWith('http://') || apiServer.host.startsWith('https://')
   const baseHost = hasProtocol ? apiServer.host : `http://${apiServer.host}`
   const portSegment = apiServer.port ? `:${apiServer.port}` : ''
-  return `${baseHost}${portSegment}`
+  return `${baseHost}${portSegment}` */
+  return ''
 }
 
 export const renameAgentSessionIfNeeded = async (
