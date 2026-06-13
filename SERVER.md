@@ -46,22 +46,29 @@ server-electron-builder.yml      # 打包配置
 - 主题切换（需手动设置）
 - 大部分设置页面
 
-## 快速开始
+## 开发说明
+
+> ⚠️ **当前不支持开发模式**。由于项目通过 shim 方式模拟 Electron API，开发环境无法保证所有 shim 和别名解析正确工作。请始终通过构建打包来验证和使用。
+
+## 构建
 
 ```bash
-# 构建服务端
-pnpm build:server
+# 基础构建（仅编译，不打包）
+pnpm server:build
 
-# 启动服务（默认端口 3000）
-pnpm start:server
-
-# 指定端口
-SERVER_PORT=8080 pnpm start:server
+# 打包为可分发应用（platform: mac / linux / win, arch: arm64 / x64）
+pnpm server:build:mac:arm64    # macOS ARM64
+pnpm server:build:mac:x64      # macOS x64
+pnpm server:build:linux:arm64  # Linux ARM64
+pnpm server:build:linux:x64    # Linux x64
+pnpm server:build:win:arm64    # Windows ARM64
+pnpm server:build:win:x64      # Windows x64
 ```
 
 ## 构建输出
 
 构建产物位于 `out/main/` 目录，入口文件为 `index.js`。
+完整打包产物由 electron-builder 输出到 `dist/` 目录。
 
 ## 环境变量
 
